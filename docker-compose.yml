@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mcp_demo
+    ports:
+      - "5432:5432"
+  mcp:
+    build: .
+    container_name: mcp-app
+    env_file:
+      - .env    
+    environment:
+     # - API_KEY=demo-key-123
+      - DB_HOST=postgres
+      #- DB_USER=postgres
+      #- DB_PASS=password
+      #- DB_DRIVER=org.postgresql.Driver
+    depends_on:
+      - postgres
+    ports:
+      - "4000:4000"
+volumes:
+  postgres-data:
